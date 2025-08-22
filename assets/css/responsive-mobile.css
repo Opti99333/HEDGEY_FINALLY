@@ -1,0 +1,138 @@
+
+/* Let images & videos shrink on small screens */
+img, video { max-width: 100%; height: auto; }
+
+/* ---------- Tablets (≤ 1024px) ---------- */
+@media (max-width: 64em) {
+  /* Global spacing a bit tighter */
+  .hero,
+  .section-about,
+  .how-to-buy,
+  .section-tokenomics,
+  .section-joinus { padding-top: 56px; padding-bottom: 56px; }
+
+  /* About: go single column */
+  .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  .about-media, .about-card { max-width: 880px; margin-inline: auto; }
+
+  /* Tokenomics: 2 → 1 columns */
+  .tk-grid { grid-template-columns: 1fr; gap: 20px; }
+  .tk-card { padding: 22px; }
+
+  /* Join us: allow wrapping */
+  .joinus-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .joinus-btn { flex: 1 1 240px; }
+}
+
+/* ---------- Large phones & small tablets (≤ 768px) ---------- */
+@media (max-width: 48em) {
+  /* Container breathing */
+  .container, .about-wrap, .joinus-wrap, .tk-container { width: min(96%, 960px); margin-inline: auto; }
+
+  /* Hero text scales down a touch */
+  .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+  .coin-desc { font-size: clamp(0.95rem, 2.8vw, 1.1rem); }
+  .contract-bar { font-size: clamp(0.9rem, 2.6vw, 1rem); }
+
+  /* Cards & panels padding */
+  .browser-card, .panel, .about-card, .tk-card { padding: clamp(16px, 3.8vw, 22px); }
+
+  /* How-to-buy layout already 1col in base CSS; ensure spacing ok */
+  .how-to-buy .grid { gap: clamp(16px, 4vw, 24px); }
+  .htb-title { font-size: clamp(1.6rem, 6.5vw, 2.2rem); text-align: center; }
+
+  /* CA input squeezes full width */
+  .ca-input { width: 100%; font-size: clamp(0.95rem, 3.2vw, 1.05rem); }
+}
+
+/* ---------- Phones (≤ 600px) ---------- */
+@media (max-width: 37.5em) {
+  /* Section paddings a bit tighter */
+  .hero,
+  .section-about,
+  .how-to-buy,
+  .section-tokenomics,
+  .section-joinus { padding-top: 44px; padding-bottom: 44px; }
+
+  /* Titles */
+  .about-title,
+  .htb-title,
+  .joinus-title,
+
+  /* Buttons full width */
+  .joinus-actions { gap: 10px; }
+  .joinus-btn { width: 100%; justify-content: center; }
+
+  /* Prevent overflow of long words/links */
+  .about-card, .panel, .browser-card, .tk-card { overflow-wrap: anywhere; }
+
+  /* Contract bar & small texts */
+  .contract-bar { font-size: clamp(0.85rem, 3vw, 0.95rem); }
+}
+
+/* ---------- Small phones (≤ 420px) ---------- */
+@media (max-width: 26.25em) {
+  .hero-title { font-size: clamp(1.8rem, 9.5vw, 2.4rem); }
+  .coin-desc { font-size: clamp(0.9rem, 3.4vw, 1rem); }
+  .htb-title { font-size: clamp(1.4rem, 7.5vw, 1.9rem); }
+
+  /* Tighten gaps */
+  .about-grid,
+  .how-to-buy .grid,
+  .tk-grid { gap: 16px; }
+}
+
+/* ==== Fix: center TOKENOMICS title on all sizes ==== */
+.tk-title{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* ==== Fix: JOIN US buttons stay inside the frame ==== */
+/* Tablets & down */
+@media (max-width: 48em) {
+  .joinus-card > div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .joinus-title{ margin: 0 0 10px; text-align: center; }
+  .joinus-actions{ gap: 10px; }
+}
+
+/* Phones */
+@media (max-width: 37.5em) {
+  .joinus-card{
+    padding: 24px 14px 20px;
+    min-height: 320px;               /* slightly taller on small phones */
+  }
+  .joinus-btn{ width: 56px; height: 56px; } /* keep size consistent */
+}
+
+/* ==== JOIN US: align like example (title centered, two buttons in one row) ==== */
+@media (max-width: 64em) {
+  .joinus-actions{ display:flex; justify-content:center; align-items:center; gap: 14px; flex-wrap: nowrap; }
+  .joinus-title{ text-align:center; margin-bottom: 12px; }
+}
+
+@media (max-width: 37.5em) {
+  .joinus-actions{ gap: 12px; flex-wrap: nowrap; }
+  .joinus-btn{ width: 48px; height: 48px; } /* a bit smaller like the sample */
+}
+
+
+/* ==== Final tune: lower JOIN US title so it sits inside the frame ==== */
+@media (max-width: 64em) {
+  .joinus-card{ padding-top: 38px; } /* tablets */
+}
+@media (max-width: 48em) {
+  .joinus-card{ padding-top: 46px; } /* small tablets / big phones */
+}
+@media (max-width: 37.5em) {
+  .joinus-card{ padding-top: 8px; } /* phones */
+}
